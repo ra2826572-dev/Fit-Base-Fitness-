@@ -1,63 +1,65 @@
-import React, { useState } from 'react';
-import { Sparkles, Maximize2 } from 'lucide-react';
-import { GYM_INFO } from '../data/gymData';
+import React, { useState, useEffect } from 'react';
+import { Maximize2, X } from 'lucide-react';
+import { GALLERY_IMAGES } from '../data/gymData';
 
 export const GallerySection: React.FC = () => {
-  const [activeImage, setActiveImage] = useState<string | null>(null);
+  const [activeImage, setActiveImage] = useState<{ url: string; title: string } | null>(null);
 
-  const galleryImages = [
-    { url: GYM_INFO.images.exterior, title: 'Gym Entrance & Facility Front' },
-    { url: GYM_INFO.images.strength, title: 'Heavy Free Weights & Benches' },
-    { url: GYM_INFO.images.cardio, title: 'Cardio & Stamina Zone' },
-    { url: GYM_INFO.images.about, title: 'Main Training Floor' },
-    { url: GYM_INFO.images.strength, title: 'Power Racks & Squat Bays' },
-    { url: GYM_INFO.images.cardio, title: 'Dumbbell Rack & Isolation' },
-  ];
+  useEffect(() => {
+    if (!activeImage) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveImage(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeImage]);
 
   return (
-    <section className="py-16 sm:py-24 bg-[#0a0c13] relative border-t border-zinc-850">
+    <section className="py-16 sm:py-24 bg-[#080A10] relative border-t border-zinc-800/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="px-3.5 py-1 rounded-full bg-cyan-950/80 border border-cyan-500/30 text-cyan-300 text-xs font-bold tracking-widest uppercase inline-block mb-3">
+          <span className="px-3.5 py-1 rounded-full bg-[#11141C] border border-[#08C9E8]/35 text-[#08C9E8] text-xs font-bold tracking-widest uppercase inline-block mb-3">
             FACILITY GALLERY
           </span>
           <h2 className="text-3xl sm:text-4xl font-black font-heading text-white uppercase tracking-tight">
-            INSIDE <span className="text-cyan-400">FIT BASE.</span>
+            INSIDE <span className="text-[#08C9E8]">FIT BASE.</span>
           </h2>
-          <p className="mt-3 text-zinc-400 text-sm sm:text-base">
+          <p className="mt-3 text-zinc-300 text-sm sm:text-base">
             Take a visual tour of our heavy-duty equipment, cardio bays, and training floor on Canal Road.
           </p>
         </div>
 
-        {/* 6-8 Photos Grid */}
+        {/* 6 Unique Photos Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {galleryImages.map((img, idx) => (
-            <div
+          {GALLERY_IMAGES.map((img, idx) => (
+            <button
               key={idx}
-              onClick={() => setActiveImage(img.url)}
-              className="relative h-64 rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 group cursor-pointer shadow-lg"
+              type="button"
+              onClick={() => setActiveImage({ url: img.url, title: img.title })}
+              className="relative h-64 rounded-2xl overflow-hidden bg-[#11141C] border border-zinc-800/90 hover:border-[#08C9E8]/50 group cursor-pointer shadow-lg text-left transition-colors focus:outline-none focus:ring-2 focus:ring-[#08C9E8]"
+              aria-label={`Expand ${img.title}`}
             >
               <img
                 src={img.url}
                 alt={img.title}
                 loading="lazy"
-                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 brightness-90"
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 brightness-95"
                 referrerPolicy="no-referrer"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
-                <span className="text-xs font-semibold text-cyan-400 uppercase tracking-wide">
-                  [YAHAN REAL PHOTO]
-                </span>
-                <h4 className="text-sm font-bold text-white font-heading mt-1">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080A10]/90 via-[#080A10]/15 to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-5">
+                <h4 className="text-sm sm:text-base font-bold text-white font-heading">
                   {img.title}
                 </h4>
+                <p className="text-xs text-zinc-300 mt-0.5">
+                  {img.caption}
+                </p>
               </div>
-              <div className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-zinc-900/80 backdrop-blur-md text-zinc-300 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                <Maximize2 className="w-4 h-4 text-cyan-400" />
+              <div className="absolute top-3 right-3 w-8 h-8 rounded-lg bg-[#080A10]/80 backdrop-blur-md text-[#08C9E8] border border-zinc-700/80 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                <Maximize2 className="w-4 h-4" />
               </div>
-            </div>
+            </button>
           ))}
         </div>
 
@@ -65,18 +67,29 @@ export const GallerySection: React.FC = () => {
 
       {/* Lightbox Modal */}
       {activeImage && (
-        <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="relative max-w-4xl w-full">
-            <button
-              onClick={() => setActiveImage(null)}
-              className="absolute -top-12 right-0 text-white bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 px-4 py-2 rounded-xl text-xs font-bold cursor-pointer"
-            >
-              Close ✕
-            </button>
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={activeImage.title}
+          onClick={() => setActiveImage(null)}
+          className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex items-center justify-center p-4"
+        >
+          <div onClick={(e) => e.stopPropagation()} className="relative max-w-4xl w-full">
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-sm font-bold text-white font-heading">{activeImage.title}</span>
+              <button
+                onClick={() => setActiveImage(null)}
+                className="text-white bg-[#11141C] hover:bg-zinc-800 border border-zinc-700 px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer inline-flex items-center gap-1.5"
+                aria-label="Close image preview"
+              >
+                <X className="w-4 h-4" />
+                <span>Close</span>
+              </button>
+            </div>
             <img
-              src={activeImage}
-              alt="Expanded Gym View"
-              className="w-full max-h-[80vh] object-contain rounded-2xl border border-zinc-800"
+              src={activeImage.url}
+              alt={activeImage.title}
+              className="w-full max-h-[80vh] object-contain rounded-2xl border border-zinc-800 bg-[#080A10]"
               referrerPolicy="no-referrer"
             />
           </div>

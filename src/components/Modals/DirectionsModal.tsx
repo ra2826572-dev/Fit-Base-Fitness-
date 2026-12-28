@@ -62,12 +62,12 @@ export const DirectionsModal: React.FC<DirectionsModalProps> = ({ isOpen, onClos
             </ul>
           </div>
 
-          <div className="bg-zinc-900/60 p-3 rounded-xl border border-zinc-800 flex items-center justify-between text-xs">
-            <span className="flex items-center gap-1.5 text-zinc-400">
-              <Clock className="w-3.5 h-3.5 text-cyan-400" />
+          <div className="bg-[#080A10] p-3.5 rounded-xl border border-zinc-800 flex items-center justify-between text-xs sm:text-sm">
+            <span className="flex items-center gap-1.5 text-zinc-300">
+              <Clock className="w-4 h-4 text-[#08C9E8]" />
               Gym Hours Today:
             </span>
-            <span className="text-emerald-400 font-bold">6:00 AM – 12:00 AM</span>
+            <span className="text-[#08C9E8] font-bold">{GYM_INFO.hours.display}</span>
           </div>
         </div>
 
@@ -76,7 +76,7 @@ export const DirectionsModal: React.FC<DirectionsModalProps> = ({ isOpen, onClos
             href={GYM_INFO.address.googleMapsUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-black font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/25 transition-all"
+            className="w-full py-3.5 rounded-xl bg-[#08C9E8] hover:bg-[#29d6f2] text-[#080A10] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#08C9E8]/20 transition-all"
           >
             <Navigation className="w-4 h-4" />
             <span>OPEN IN GOOGLE MAPS NAVIGATION</span>

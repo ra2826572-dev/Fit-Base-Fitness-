@@ -27,7 +27,7 @@ export const LocationSection: React.FC<LocationSectionProps> = () => {
   };
 
   return (
-    <section id="location" className="py-12 sm:py-20 bg-[#08090d] relative overflow-hidden">
+    <section id="location" className="py-12 sm:py-20 bg-[#080A10] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header */}
@@ -38,14 +38,14 @@ export const LocationSection: React.FC<LocationSectionProps> = () => {
           transition={{ duration: MOTION_TOKENS.duration.ui, ease: MOTION_TOKENS.ease.entrance }}
           className="text-center max-w-3xl mx-auto mb-16"
         >
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 text-xs font-bold tracking-widest uppercase mb-3">
-            <MapPin className="w-3.5 h-3.5 text-cyan-400" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#11141C] border border-[#08C9E8]/35 text-[#08C9E8] text-xs font-bold tracking-widest uppercase mb-3">
+            <MapPin className="w-3.5 h-3.5 text-[#08C9E8]" />
             VISIT OUR FACILITY
           </div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading text-white tracking-tight uppercase">
-            LOCATION & <span className="text-cyan-400">HOURS.</span>
+            LOCATION & <span className="text-[#08C9E8]">HOURS.</span>
           </h2>
-          <p className="mt-3 text-zinc-400 text-sm sm:text-base max-w-xl mx-auto">
+          <p className="mt-3 text-zinc-300 text-sm sm:text-base max-w-xl mx-auto">
             Conveniently situated on West Canal Road, Green Avenue with ample parking and open daily from 6 AM to 12 AM.
           </p>
         </motion.div>
@@ -54,7 +54,7 @@ export const LocationSection: React.FC<LocationSectionProps> = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* LEFT CARD */}
-          <div className="lg:col-span-5 bg-[#0e1017] border border-zinc-800 rounded-2xl overflow-hidden shadow-xl flex flex-col">
+          <div className="lg:col-span-5 bg-[#11141C] border border-zinc-800/90 rounded-2xl overflow-hidden shadow-xl flex flex-col">
             {/* Exterior Photo */}
             <div className="relative h-48 sm:h-52 overflow-hidden bg-zinc-900 border-b border-zinc-800">
               <img
@@ -97,8 +97,8 @@ export const LocationSection: React.FC<LocationSectionProps> = () => {
                       >
                         {copied ? (
                           <>
-                            <Check className="w-3.5 h-3.5 text-emerald-400" />
-                            <span className="text-emerald-400">Address copied</span>
+                            <Check className="w-3.5 h-3.5 text-[#08C9E8]" />
+                            <span className="text-[#08C9E8]">Address copied</span>
                           </>
                         ) : (
                           <>
@@ -139,7 +139,7 @@ export const LocationSection: React.FC<LocationSectionProps> = () => {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Get directions to Fit Base Fitness Center on Google Maps"
-                  className="py-3 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-black font-extrabold text-xs sm:text-sm text-center transition-all flex items-center justify-center gap-1.5 shadow-md"
+                  className="py-3 px-4 rounded-xl bg-[#08C9E8] hover:bg-[#29d6f2] text-[#080A10] font-extrabold text-xs sm:text-sm text-center transition-all flex items-center justify-center gap-1.5 shadow-md"
                 >
                   <Navigation className="w-4 h-4" />
                   <span>Get Directions</span>
@@ -147,17 +147,17 @@ export const LocationSection: React.FC<LocationSectionProps> = () => {
                 <a
                   href={`tel:${GYM_INFO.phoneRaw}`}
                   aria-label="Call Fit Base Fitness Center"
-                  className="py-3 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs sm:text-sm text-center border border-zinc-700 hover:border-cyan-500/40 transition-all flex items-center justify-center gap-1.5"
+                  className="py-3 px-4 rounded-xl bg-[#080A10] hover:bg-zinc-900 text-white font-bold text-xs sm:text-sm text-center border border-zinc-700 hover:border-[#08C9E8]/50 transition-all flex items-center justify-center gap-1.5"
                 >
-                  <Phone className="w-4 h-4 text-cyan-400" />
+                  <Phone className="w-4 h-4 text-[#08C9E8]" />
                   <span>Call Now</span>
                 </a>
               </div>
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Asli Google Maps iframe with dark filter */}
-          <div className="lg:col-span-7 bg-[#0e1017] border border-zinc-800 rounded-2xl overflow-hidden shadow-xl flex flex-col min-h-[460px]">
+          {/* RIGHT COLUMN: Google Maps iframe with dark filter */}
+          <div className="lg:col-span-7 bg-[#11141C] border border-zinc-800/90 rounded-2xl overflow-hidden shadow-xl flex flex-col min-h-[460px]">
             <div className="flex-1 relative w-full h-[410px]">
               <iframe
                 title="Fit Base Fitness Center Location Map"

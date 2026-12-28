@@ -3,7 +3,14 @@ import aboutGymImg from '../assets/images/about_gym_training_1787317894029.jpg';
 import strengthWeightsImg from '../assets/images/strength_weights_1787317909867.jpg';
 import cardioImg from '../assets/images/cardio_functional_1787317923365.jpg';
 import exteriorImg from '../assets/images/fitbase_night_facade_1787318648967.jpg';
-import { Program, Facility, Review } from '../types';
+import exteriorDayImg from '../assets/images/exterior_facade_1787317936717.jpg';
+import functionalZoneImg from '../assets/images/facility_functional_zone_1798455000420.jpg';
+import machinesCircuitImg from '../assets/images/facility_machines_circuit_1798455001772.jpg';
+import climateFloorImg from '../assets/images/facility_climate_floor_1798455002343.jpg';
+import trainerSalmanImg from '../assets/images/trainer_salman_portrait_1798454999518.jpg';
+import trainerHamzaImg from '../assets/images/trainer_hamza_portrait_1798454999831.jpg';
+import trainerFarhanImg from '../assets/images/trainer_farhan_portrait_1798455000876.jpg';
+import { Program, Facility, Review, Trainer } from '../types';
 
 export const GYM_INFO = {
   name: 'Fit Base Fitness Center',
@@ -51,6 +58,10 @@ export const GYM_INFO = {
     strength: strengthWeightsImg,
     cardio: cardioImg,
     exterior: exteriorImg,
+    exteriorDay: exteriorDayImg,
+    functional: functionalZoneImg,
+    machines: machinesCircuitImg,
+    climateFloor: climateFloorImg,
   }
 };
 
@@ -147,7 +158,7 @@ export const FACILITIES_DATA: Facility[] = [
     category: 'Targeted Muscle Isolation',
     description: 'Pin-loaded and plate-loaded machines providing guided bio-mechanical motion paths for safe, isolated muscle stimulation.',
     features: ['Cable crossover stations', 'Leg press & hack squat', 'Lat pulldowns & seated cable rows', 'Chest, shoulder & pec fly stations'],
-    imageUrl: aboutGymImg,
+    imageUrl: machinesCircuitImg,
     tag: 'Biomechanical Precision',
   },
   {
@@ -156,7 +167,7 @@ export const FACILITIES_DATA: Facility[] = [
     category: 'Climate & Comfort',
     description: 'High-power industrial cooling and ventilation systems maintaining optimal workout temperature throughout hot Faisalabad summers.',
     features: ['Multi-split AC units', 'Continuous air circulation', 'Spacious training layout', 'Hygienic daily sanitized mats & benches'],
-    imageUrl: heroGymImg,
+    imageUrl: climateFloorImg,
     tag: 'Cool & Comfortable',
   },
   {
@@ -165,7 +176,7 @@ export const FACILITIES_DATA: Facility[] = [
     category: 'Athletic Performance',
     description: 'Dedicated floor space for core conditioning, mobility routines, kettlebell circuits, battle ropes, and functional movement.',
     features: ['Kettlebells & medicine balls', 'Battle ropes & plyo boxes', 'High-density stretching mats', 'Resistance bands & foam rollers'],
-    imageUrl: strengthWeightsImg,
+    imageUrl: functionalZoneImg,
     tag: 'Agility & Core',
   },
   {
@@ -176,6 +187,72 @@ export const FACILITIES_DATA: Facility[] = [
     features: ['Prime Canal Road access', 'Convenient vehicle parking', 'Clean locker & washroom amenities', 'Supportive desk staff on duty'],
     imageUrl: exteriorImg,
     tag: 'Prime Canal Rd Location',
+  },
+];
+
+export const TRAINERS_DATA: Trainer[] = [
+  {
+    id: 'salman',
+    name: 'Head Coach Salman',
+    role: 'Strength & Hypertrophy Specialist',
+    experience: '8+ Years Coaching',
+    bio: 'Specializes in progressive overload, biomechanics, power rack mastery, and injury-free muscle gains for lifters of all levels.',
+    skills: ['Powerlifting & Hypertrophy', 'Advanced Program Design', 'Postural Correction'],
+    image: trainerSalmanImg,
+    alt: 'Head Coach Salman, Strength and Hypertrophy Specialist at Fit Base Fitness Center',
+  },
+  {
+    id: 'hamza',
+    name: 'Coach Hamza',
+    role: 'Fat Loss & Conditioning Coach',
+    experience: '6+ Years Coaching',
+    bio: 'Helps members shed body fat through intelligent HIIT intervals, compound kettlebell circuits, and sustainable nutrition guidance.',
+    skills: ['Metabolic Conditioning', 'Caloric Deficit Guidance', 'Cardio Stamina Optimization'],
+    image: trainerHamzaImg,
+    alt: 'Coach Hamza, Fat Loss and Conditioning Coach at Fit Base Fitness Center',
+  },
+  {
+    id: 'farhan',
+    name: 'Coach Farhan',
+    role: 'Functional Mobility & Beginner Induction',
+    experience: '5+ Years Coaching',
+    bio: 'Passionate about guiding first-time gym goers, building foundational stability, joint mobility, and lasting confidence on the gym floor.',
+    skills: ['Beginner Movement Mechanics', 'Core & Stability Training', 'Lifestyle Transformation'],
+    image: trainerFarhanImg,
+    alt: 'Coach Farhan, Functional Mobility and Beginner Coach at Fit Base Fitness Center',
+  },
+];
+
+export const GALLERY_IMAGES = [
+  {
+    url: exteriorDayImg,
+    title: 'Canal Road Facility Exterior',
+    caption: 'Prime Green Avenue frontage with easy access',
+  },
+  {
+    url: strengthWeightsImg,
+    title: 'Heavy Free Weights & Benches',
+    caption: 'Olympic barbells, racks, and calibrated plates',
+  },
+  {
+    url: cardioImg,
+    title: 'Cardio & Stamina Zone',
+    caption: 'Modern treadmills and conditioning machines',
+  },
+  {
+    url: machinesCircuitImg,
+    title: 'Cable & Isolation Circuit',
+    caption: 'Dual cable crossovers and plate-loaded stations',
+  },
+  {
+    url: functionalZoneImg,
+    title: 'Functional Turf & Mobility Bay',
+    caption: 'Kettlebells, battle ropes, and plyo training area',
+  },
+  {
+    url: climateFloorImg,
+    title: 'Climate-Controlled Training Floor',
+    caption: 'Spacious air-conditioned gym environment',
   },
 ];
 

@@ -4,12 +4,17 @@
   :root {
     --font-heading: 'Outfit', sans-serif;
     --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --bg-base: #080A10;
+    --bg-card: #11141C;
+    --accent-cyan: #08C9E8;
+    --text-primary: #FFFFFF;
+    --text-secondary: #A1A9B8;
   }
 
   body {
     font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    background-color: #08090d;
-    color: #f4f4f6;
+    background-color: #080A10;
+    color: #F4F6FA;
     overflow-x: hidden;
   }
 
@@ -21,20 +26,20 @@
 
 /* Subtle electric blue ambient glow utilities */
 .glow-electric {
-  box-shadow: 0 0 35px -5px rgba(6, 182, 212, 0.25);
+  box-shadow: 0 0 35px -5px rgba(8, 201, 232, 0.22);
 }
 
 .glow-electric-strong {
-  box-shadow: 0 0 50px -10px rgba(14, 165, 233, 0.4);
+  box-shadow: 0 0 50px -10px rgba(8, 201, 232, 0.35);
 }
 
 .text-electric-glow {
-  text-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+  text-shadow: 0 0 20px rgba(8, 201, 232, 0.45);
 }
 
 /* Glassmorphism surfaces */
 .glass-panel {
-  background: rgba(18, 20, 29, 0.75);
+  background: rgba(17, 20, 28, 0.8);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -45,8 +50,8 @@
 }
 
 .glass-panel-hover:hover {
-  background: rgba(24, 27, 39, 0.9);
-  border-color: rgba(56, 189, 248, 0.3);
+  background: rgba(21, 25, 36, 0.94);
+  border-color: rgba(8, 201, 232, 0.35);
   transform: translateY(-2px);
 }
 
@@ -55,14 +60,14 @@
   width: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #08090d;
+  background: #080A10;
 }
 ::-webkit-scrollbar-thumb {
-  background: #1f2430;
+  background: #1D2330;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0284c7;
+  background: #08C9E8;
 }
 
 /* Hide scrollbar utility */

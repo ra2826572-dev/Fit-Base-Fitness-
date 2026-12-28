@@ -150,7 +150,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <ScrollToTop />
-      <div className="min-h-screen bg-[#08090d] text-zinc-100 flex flex-col antialiased selection:bg-cyan-400 selection:text-black">
+      <div className="min-h-screen bg-[#080A10] text-zinc-100 flex flex-col antialiased selection:bg-[#08C9E8] selection:text-black">
         {/* Sticky Header Navigation with active page links */}
         <Navbar
           onOpenJoin={() => handleOpenJoin()}

@@ -61,7 +61,7 @@ export const FloatingContact: React.FC = () => {
       <div className="relative">
         {/* Pulse ring (runs max 2 cycles on first view) */}
         {!shouldReduceMotion && pulseCount < 2 && isTabVisible && (
-          <span className="absolute -inset-1.5 rounded-full bg-emerald-400/40 animate-ping pointer-events-none" />
+          <span className="absolute -inset-1.5 rounded-full bg-[#08C9E8]/35 animate-ping pointer-events-none" />
         )}
 
         <button
@@ -70,11 +70,11 @@ export const FloatingContact: React.FC = () => {
           onMouseLeave={() => setShowTooltip(false)}
           onFocus={() => setShowTooltip(true)}
           onBlur={() => setShowTooltip(false)}
-          className="relative w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-emerald-500 hover:bg-emerald-400 text-black flex items-center justify-center shadow-xl shadow-emerald-500/30 transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
+          className="relative w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#08C9E8] hover:bg-[#29d6f2] text-[#080A10] flex items-center justify-center shadow-xl shadow-[#08C9E8]/25 transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#08C9E8] cursor-pointer"
           aria-label="Chat on WhatsApp with Fit Base Fitness Center"
           title="Chat on WhatsApp"
         >
-          <MessageSquare className="w-6 h-6 sm:w-7 sm:h-7 fill-black text-black" />
+          <MessageSquare className="w-6 h-6 sm:w-7 sm:h-7 fill-[#080A10] text-[#080A10]" />
         </button>
       </div>
     </motion.div>

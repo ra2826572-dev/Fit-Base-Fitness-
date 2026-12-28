@@ -38,6 +38,17 @@ export interface InquiryFormData {
   message: string;
 }
 
+export interface Trainer {
+  id: string;
+  name: string;
+  role: string;
+  experience: string;
+  bio: string;
+  skills: string[];
+  image: string;
+  alt: string;
+}
+
 export type ActiveModal = 
   | { type: 'none' }
   | { type: 'join'; initialGoal?: string }

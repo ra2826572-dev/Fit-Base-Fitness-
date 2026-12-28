@@ -89,13 +89,19 @@ export const Footer: React.FC = () => {
                 <Link to="/programs" className="hover:text-cyan-400 transition-colors">Training Programs</Link>
               </li>
               <li>
-                <Link to="/trainers" className="hover:text-cyan-400 transition-colors">Personal Trainers</Link>
+                <Link to="/trainers" className="hover:text-[#08C9E8] transition-colors">Personal Trainers</Link>
               </li>
               <li>
-                <Link to="/calculator" className="hover:text-cyan-400 transition-colors">Goal Calculator</Link>
+                <Link to="/pricing" className="hover:text-[#08C9E8] transition-colors">Membership Pricing</Link>
               </li>
               <li>
-                <Link to="/reviews" className="hover:text-cyan-400 transition-colors">Member Reviews</Link>
+                <Link to="/calculator" className="hover:text-[#08C9E8] transition-colors">Goal Calculator</Link>
+              </li>
+              <li>
+                <Link to="/reviews" className="hover:text-[#08C9E8] transition-colors">Member Reviews</Link>
+              </li>
+              <li>
+                <Link to="/location" className="hover:text-[#08C9E8] transition-colors">Location & Hours</Link>
               </li>
             </ul>
           </div>
@@ -133,15 +139,15 @@ export const Footer: React.FC = () => {
               Opening Hours
             </h4>
             <div className="space-y-2 text-xs sm:text-sm">
-              <div className="bg-zinc-900/80 p-3 rounded-xl border border-zinc-800 space-y-1">
+              <div className="bg-[#11141C] p-3.5 rounded-xl border border-zinc-800 space-y-1">
                 <div className="font-bold text-white flex items-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-cyan-400" />
+                  <Clock className="w-3.5 h-3.5 text-[#08C9E8]" />
                   Monday – Sunday
                 </div>
-                <div className="text-cyan-400 font-extrabold text-sm">
-                  6:00 AM – 12:00 AM
+                <div className="text-[#08C9E8] font-extrabold text-sm">
+                  {GYM_INFO.hours.display}
                 </div>
-                <div className="text-[10px] text-emerald-400">
+                <div className="text-[11px] text-emerald-400 font-medium">
                   Open 7 Days a Week
                 </div>
               </div>

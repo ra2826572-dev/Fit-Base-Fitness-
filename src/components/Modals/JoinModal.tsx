@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { X, CheckCircle2, Flame, Send, MessageSquare, Phone } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X, CheckCircle2, Flame, MessageSquare, Phone } from 'lucide-react';
 import { GYM_INFO } from '../../data/gymData';
 
 interface JoinModalProps {
@@ -7,6 +7,14 @@ interface JoinModalProps {
   onClose: () => void;
   initialGoal?: string;
 }
+
+const STANDARD_GOALS = [
+  'Strength Training',
+  'Weight Loss',
+  'Personal Training',
+  'Functional Fitness',
+  'General Health',
+];
 
 export const JoinModal: React.FC<JoinModalProps> = ({ isOpen, onClose, initialGoal = 'Strength Training' }) => {
   const [fullName, setFullName] = useState('');
@@ -16,7 +24,26 @@ export const JoinModal: React.FC<JoinModalProps> = ({ isOpen, onClose, initialGo
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
+  useEffect(() => {
+    if (isOpen) {
+      setGoal(initialGoal || 'Strength Training');
+      setSubmitted(false);
+      setError('');
+    }
+  }, [isOpen, initialGoal]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
+
+  const isCustomGoal = goal && !STANDARD_GOALS.includes(goal);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -34,21 +61,30 @@ export const JoinModal: React.FC<JoinModalProps> = ({ isOpen, onClose, initialGo
 
   const handleWhatsApp = () => {
     const text = encodeURIComponent(
-      `Hello Fit Base Fitness Center!\nI would like to join / book a visit.\nName: ${fullName || 'Guest'}\nPhone: ${phone}\nGoal: ${goal}`
+      `Hello Fit Base Fitness Center!\nI would like to join / book a visit.\nName: ${fullName || 'Guest'}\nPhone: ${phone}\nGoal / Plan: ${goal}`
     );
-    window.open(`https://wa.me/923128330203?text=${text}`, '_blank');
+    window.open(`https://wa.me/923128330203?text=${text}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200">
-      <div className="bg-[#0e111a] border border-zinc-700 max-w-lg w-full rounded-3xl p-6 sm:p-8 shadow-2xl relative overflow-hidden">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Join Fit Base Fitness Center"
+      onClick={onClose}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-in fade-in duration-200"
+    >
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="bg-[#11141C] border border-zinc-700 max-w-lg w-full rounded-2xl p-6 sm:p-8 shadow-2xl relative overflow-hidden"
+      >
         
         {/* Accent top line */}
-        <div className="absolute top-0 inset-x-0 h-1 bg-gradient-to-r from-transparent via-cyan-400 to-transparent" />
+        <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#08C9E8] to-transparent" />
 
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 p-2 rounded-xl text-zinc-400 hover:text-white bg-zinc-900 border border-zinc-800"
+          className="absolute top-4 right-4 p-2 rounded-xl text-zinc-300 hover:text-white bg-[#080A10] border border-zinc-800 cursor-pointer"
           aria-label="Close modal"
         >
           <X className="w-5 h-5" />
@@ -57,14 +93,14 @@ export const JoinModal: React.FC<JoinModalProps> = ({ isOpen, onClose, initialGo
         {!submitted ? (
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-950/80 border border-cyan-500/30 text-cyan-300 text-xs font-bold uppercase mb-2">
-                <Flame className="w-3.5 h-3.5 text-cyan-400" />
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#080A10] border border-[#08C9E8]/35 text-[#08C9E8] text-xs font-bold uppercase mb-2.5">
+                <Flame className="w-3.5 h-3.5 text-[#08C9E8]" />
                 JOIN FIT BASE
               </div>
               <h3 className="text-2xl font-black font-heading text-white">
                 START YOUR FITNESS JOURNEY
               </h3>
-              <p className="text-xs text-zinc-400 mt-1">
+              <p className="text-xs sm:text-sm text-zinc-300 mt-1">
                 Train in Faisalabad's premier air-conditioned fitness center on Canal Road.
               </p>
             </div>
@@ -85,7 +121,7 @@ export const JoinModal: React.FC<JoinModalProps> = ({ isOpen, onClose, initialGo
                 placeholder="Your Name"
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus:outline-none focus:border-cyan-400"
+                className="w-full px-4 py-3 rounded-xl bg-[#080A10] border border-zinc-800 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#08C9E8]"
               />
             </div>
 
@@ -99,19 +135,22 @@ export const JoinModal: React.FC<JoinModalProps> = ({ isOpen, onClose, initialGo
                 placeholder="0312 8330203"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus:outline-none focus:border-cyan-400"
+                className="w-full px-4 py-3 rounded-xl bg-[#080A10] border border-zinc-800 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-[#08C9E8]"
               />
             </div>
 
             <div>
               <label className="block text-xs font-bold text-zinc-300 uppercase mb-1.5">
-                Target Fitness Goal
+                Selected Plan / Fitness Goal
               </label>
               <select
                 value={goal}
                 onChange={(e) => setGoal(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl bg-zinc-900 border border-zinc-800 text-sm text-white focus:outline-none focus:border-cyan-400"
+                className="w-full px-4 py-3 rounded-xl bg-[#080A10] border border-zinc-800 text-sm text-white focus:outline-none focus:border-[#08C9E8]"
               >
+                {isCustomGoal && (
+                  <option value={goal}>{goal}</option>
+                )}
                 <option value="Strength Training">Strength & Muscle Training</option>
                 <option value="Weight Loss">Weight Loss & Fat Burn</option>
                 <option value="Personal Training">Personal Training (1-on-1)</option>
@@ -124,41 +163,41 @@ export const JoinModal: React.FC<JoinModalProps> = ({ isOpen, onClose, initialGo
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-4 rounded-xl text-sm font-black text-black bg-gradient-to-r from-cyan-400 to-sky-400 shadow-xl shadow-cyan-500/25 hover:shadow-cyan-400/40 transition-all flex items-center justify-center gap-2"
+                className="w-full py-3.5 rounded-xl text-sm font-black text-[#080A10] bg-[#08C9E8] hover:bg-[#29d6f2] shadow-lg shadow-[#08C9E8]/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-70"
               >
                 {loading ? 'Processing...' : 'CONFIRM INQUIRY'}
               </button>
 
-              <div className="flex items-center justify-between text-xs text-zinc-400 pt-2 border-t border-zinc-800">
+              <div className="flex items-center justify-between text-xs text-zinc-300 pt-2 border-t border-zinc-800">
                 <a
                   href={`tel:${GYM_INFO.phoneRaw}`}
-                  className="hover:text-cyan-400 flex items-center gap-1 font-semibold"
+                  className="hover:text-[#08C9E8] flex items-center gap-1.5 font-semibold"
                 >
-                  <Phone className="w-3.5 h-3.5" />
-                  Or Call: {GYM_INFO.phoneDisplay}
+                  <Phone className="w-3.5 h-3.5 text-[#08C9E8]" />
+                  Call: {GYM_INFO.phoneDisplay}
                 </a>
-                <span>Open 6 AM – 12 AM</span>
+                <span className="text-zinc-400">Open {GYM_INFO.hours.display}</span>
               </div>
             </div>
           </form>
         ) : (
           <div className="text-center py-6 space-y-5">
-            <div className="w-14 h-14 rounded-2xl bg-cyan-950 border border-cyan-400 flex items-center justify-center mx-auto shadow-lg shadow-cyan-500/20">
-              <CheckCircle2 className="w-8 h-8 text-cyan-400" />
+            <div className="w-14 h-14 rounded-2xl bg-[#080A10] border border-[#08C9E8] flex items-center justify-center mx-auto shadow-lg shadow-[#08C9E8]/15">
+              <CheckCircle2 className="w-8 h-8 text-[#08C9E8]" />
             </div>
             <div>
               <h3 className="text-2xl font-black font-heading text-white">
                 INQUIRY REGISTERED!
               </h3>
-              <p className="text-xs sm:text-sm text-zinc-300 mt-2">
-                Thank you, <span className="font-bold text-cyan-400">{fullName}</span>. We look forward to welcoming you at Fit Base Fitness Center.
+              <p className="text-sm text-zinc-200 mt-2 leading-relaxed">
+                Thank you, <span className="font-bold text-[#08C9E8]">{fullName}</span>. Your request for <span className="font-semibold text-white">{goal}</span> has been noted.
               </p>
             </div>
 
             <div className="space-y-2.5 pt-2">
               <button
                 onClick={handleWhatsApp}
-                className="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition-all"
+                className="w-full py-3.5 rounded-xl bg-[#08C9E8] hover:bg-[#29d6f2] text-[#080A10] font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition-all cursor-pointer"
               >
                 <MessageSquare className="w-4 h-4" />
                 <span>Message Now via WhatsApp</span>
@@ -166,7 +205,7 @@ export const JoinModal: React.FC<JoinModalProps> = ({ isOpen, onClose, initialGo
 
               <button
                 onClick={onClose}
-                className="w-full py-3 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-xs font-bold text-zinc-300 border border-zinc-800"
+                className="w-full py-3 rounded-xl bg-[#080A10] hover:bg-zinc-900 text-xs font-bold text-zinc-200 border border-zinc-700 cursor-pointer"
               >
                 Back to Website
               </button>
