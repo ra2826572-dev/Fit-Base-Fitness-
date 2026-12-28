@@ -1,12 +1,5 @@
 import React from 'react';
-import { 
-  Clock, 
-  Car, 
-  CheckCircle2, 
-  Navigation, 
-  MapPin, 
-  Phone
-} from 'lucide-react';
+import { Clock, Car, CheckCircle2, Navigation, Phone } from 'lucide-react';
 import { LocationSection } from '../components/LocationSection';
 import { GYM_INFO } from '../data/gymData';
 
@@ -15,7 +8,7 @@ interface LocationPageProps {
   onOpenJoin: (goal?: string) => void;
 }
 
-export const LocationPage: React.FC<LocationPageProps> = ({ onOpenDirections, onOpenJoin }) => {
+export const LocationPage: React.FC<LocationPageProps> = ({ onOpenDirections }) => {
   const weeklyHours = [
     { day: 'Monday', hours: '6:00 AM – 12:00 AM', status: 'Open' },
     { day: 'Tuesday', hours: '6:00 AM – 12:00 AM', status: 'Open' },
@@ -28,40 +21,37 @@ export const LocationPage: React.FC<LocationPageProps> = ({ onOpenDirections, on
 
   return (
     <div className="space-y-0">
-      {/* Main Location Section with Map */}
       <LocationSection onOpenDirectionsModal={onOpenDirections} />
 
-      {/* Detailed Schedule & Transit Logistics */}
-      <section className="py-16 sm:py-24 bg-[#0a0c13] border-t border-zinc-850">
+      <section className="py-16 sm:py-24 bg-[#080A10] border-t border-zinc-800/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
             {/* Hours Table */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+              <div className="flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-[#11141C] border border-[#08C9E8]/35 flex items-center justify-center text-[#08C9E8]">
                   <Clock className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="text-xl font-bold font-heading text-white uppercase">
-                    OPENING HOURS BREAKDOWN
+                    Opening Hours Breakdown
                   </h3>
-                  <p className="text-xs text-zinc-400">
+                  <p className="text-xs sm:text-sm text-zinc-400">
                     Open 365 days a year with full staff and coaching coverage.
                   </p>
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-zinc-800 bg-zinc-900/60 divide-y divide-zinc-800/80 overflow-hidden">
-                {weeklyHours.map((item, idx) => (
+              <div className="rounded-2xl border border-zinc-800/90 bg-[#11141C] divide-y divide-zinc-800/80 overflow-hidden">
+                {weeklyHours.map((item) => (
                   <div
-                    key={idx}
-                    className="p-4 flex items-center justify-between text-xs sm:text-sm hover:bg-zinc-800/40 transition-colors"
+                    key={item.day}
+                    className="p-4 sm:px-5 flex items-center justify-between text-xs sm:text-sm hover:bg-zinc-900/50 transition-colors"
                   >
                     <span className="font-semibold text-white">{item.day}</span>
-                    <div className="flex items-center gap-3">
-                      <span className="text-cyan-400 font-mono font-medium">{item.hours}</span>
-                      <span className="px-2 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-800/40 text-emerald-400 text-[10px] font-bold uppercase">
+                    <div className="flex items-center gap-4 num-tabular">
+                      <span className="text-[#08C9E8] font-semibold whitespace-nowrap">{item.hours}</span>
+                      <span className="text-emerald-400 text-xs font-bold uppercase tracking-wide">
                         {item.status}
                       </span>
                     </div>
@@ -72,61 +62,60 @@ export const LocationPage: React.FC<LocationPageProps> = ({ onOpenDirections, on
 
             {/* Parking & Landmarks Guide */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-cyan-950/80 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
+              <div className="flex items-center gap-3.5">
+                <div className="w-11 h-11 rounded-xl bg-[#11141C] border border-[#08C9E8]/35 flex items-center justify-center text-[#08C9E8]">
                   <Car className="w-5 h-5" />
                 </div>
                 <div>
                   <h3 className="text-xl font-bold font-heading text-white uppercase">
-                    PARKING & ACCESSIBILITY
+                    Parking & Accessibility
                   </h3>
-                  <p className="text-xs text-zinc-400">
+                  <p className="text-xs sm:text-sm text-zinc-400">
                     Hassle-free parking directly in front of the premises.
                   </p>
                 </div>
               </div>
 
-              <div className="p-6 rounded-2xl border border-zinc-800 bg-zinc-900/60 space-y-4">
-                <div className="space-y-3 text-xs sm:text-sm text-zinc-300">
+              <div className="p-6 sm:p-7 rounded-2xl border border-zinc-800/90 bg-[#11141C] space-y-5">
+                <div className="space-y-4 text-sm text-zinc-300 leading-relaxed">
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#08C9E8] shrink-0 mt-1" />
                     <div>
                       <strong className="text-white">Free Private Parking Lot:</strong> Dedicated paved parking bays directly in front of the building entrance for member cars and SUVs.
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#08C9E8] shrink-0 mt-1" />
                     <div>
                       <strong className="text-white">Street Parking:</strong> Secure wide street parking zones available along Green Avenue.
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 text-[#08C9E8] shrink-0 mt-1" />
                     <div>
                       <strong className="text-white">Landmark Directions:</strong> Located on West Canal Road, easily accessible from major Faisalabad arteries.
                     </div>
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-zinc-800 flex gap-4">
+                <div className="pt-5 border-t border-zinc-800 flex flex-col sm:flex-row gap-3.5">
                   <button
                     onClick={onOpenDirections}
-                    className="flex-1 py-3 rounded-xl bg-cyan-400 text-black font-bold text-xs uppercase tracking-wider hover:bg-cyan-300 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="btn-primary-athletic flex-1 min-h-[48px] py-3 rounded-xl font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <Navigation className="w-4 h-4" />
-                    <span>Get Directions</span>
+                    <Navigation className="w-4 h-4 relative z-10" />
+                    <span className="relative z-10">Get Directions</span>
                   </button>
                   <a
                     href={`tel:${GYM_INFO.phoneRaw}`}
-                    className="py-3 px-6 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2"
+                    className="min-h-[48px] py-3 px-6 rounded-xl bg-[#080A10] border border-zinc-700 hover:border-[#08C9E8]/60 text-white font-bold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2"
                   >
-                    <Phone className="w-4 h-4 text-cyan-400" />
+                    <Phone className="w-4 h-4 text-[#08C9E8]" />
                     <span>Call</span>
                   </a>
                 </div>
               </div>
             </div>
-
           </div>
         </div>
       </section>

@@ -1,15 +1,14 @@
 import React from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { 
-  CheckCircle2, 
-  Sparkles, 
-  Wind, 
-  Clock, 
-  Dumbbell, 
-  Users, 
+import {
+  CheckCircle2,
+  Wind,
+  Clock,
+  Dumbbell,
+  Users,
   ArrowRight,
   MapPin,
-  Phone
+  Phone,
 } from 'lucide-react';
 import { GYM_INFO } from '../data/gymData';
 import { MOTION_TOKENS } from '../utils/motionTokens';
@@ -51,14 +50,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenJoin }) => {
   ];
 
   return (
-    <section id="about" className="py-10 sm:py-16 md:py-20 bg-[#08090d] relative overflow-hidden">
-      {/* Background ambient accents */}
-      <div className="absolute top-1/2 left-0 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none -translate-y-1/2" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-blue-600/5 rounded-full blur-3xl pointer-events-none" />
+    <section id="about" className="py-16 sm:py-24 bg-[#080A10] relative overflow-hidden">
+      <div className="absolute top-1/2 left-0 w-96 h-96 bg-[#08C9E8]/5 rounded-full blur-3xl pointer-events-none -translate-y-1/2" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          
           {/* Left Side: Photography */}
           <motion.div
             initial={shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.96 }}
@@ -67,49 +63,42 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenJoin }) => {
             transition={{ duration: 0.5, ease: MOTION_TOKENS.ease.entrance }}
             className="lg:col-span-6 relative"
           >
-            <div className="relative rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl bg-zinc-900 group">
+            <div className="relative rounded-2xl overflow-hidden border border-zinc-800 shadow-2xl bg-[#11141C] group">
               <img
                 src={GYM_INFO.images.about}
                 alt="Inside Fit Base Fitness Center Faisalabad Training Floor"
-                className="w-full h-[420px] sm:h-[500px] object-cover object-center group-hover:scale-104 transition-transform duration-600 ease-out brightness-90 contrast-105"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-[380px] sm:h-[480px] object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out brightness-95"
                 referrerPolicy="no-referrer"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#08090d] via-transparent to-black/30" />
-              
-              {/* Floating Badge in photo */}
-              <div className="absolute top-4 left-4 sm:top-6 sm:left-6 bg-zinc-900/90 backdrop-blur-md border border-cyan-500/30 px-3.5 py-2 rounded-xl flex items-center gap-2 shadow-xl">
-                <Sparkles className="w-4 h-4 text-cyan-400" />
-                <span className="text-xs font-bold text-white uppercase tracking-wider font-heading">
-                  Canal Road, Faisalabad
-                </span>
-              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080A10] via-[#080A10]/20 to-transparent" />
 
-              {/* Bottom Floating Stats Pill inside Image */}
-              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 bg-[#0e1017]/95 border border-zinc-700/80 backdrop-blur-md rounded-xl p-4 shadow-2xl flex items-center justify-between">
+              {/* Bottom Info Strip inside Image */}
+              <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 bg-[#11141C]/95 border border-zinc-800 backdrop-blur-md rounded-xl p-4 shadow-2xl flex items-center justify-between gap-4">
                 <div>
-                  <div className="text-xs text-zinc-400 uppercase font-semibold">Climate-Controlled</div>
-                  <div className="text-sm sm:text-base font-extrabold text-white font-heading flex items-center gap-1.5">
-                    <Wind className="w-4 h-4 text-cyan-400" />
-                    Full AC Training Floor
+                  <div className="text-[11px] text-zinc-400 uppercase font-semibold tracking-wider">Climate-Controlled</div>
+                  <div className="text-sm sm:text-base font-extrabold text-white font-heading flex items-center gap-1.5 mt-0.5">
+                    <Wind className="w-4 h-4 text-[#08C9E8]" />
+                    <span>Full AC Training Floor</span>
                   </div>
                 </div>
-                <div className="text-right border-l border-zinc-800 pl-4">
-                  <div className="text-xs text-zinc-400 uppercase font-semibold">Daily Timing</div>
-                  <div className="text-sm sm:text-base font-extrabold text-cyan-400 font-heading">
+                <div className="text-right border-l border-zinc-800 pl-4 num-tabular">
+                  <div className="text-[11px] text-zinc-400 uppercase font-semibold tracking-wider">Daily Timing</div>
+                  <div className="text-sm sm:text-base font-extrabold text-[#08C9E8] font-heading mt-0.5 whitespace-nowrap">
                     6 AM – 12 AM
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Small accent location pin card */}
-            <div className="hidden sm:flex absolute -bottom-6 -right-4 bg-zinc-900/95 border border-zinc-800 rounded-xl px-4 py-2.5 shadow-xl items-center gap-2.5 backdrop-blur-sm">
-              <MapPin className="w-4 h-4 text-cyan-400" />
+            <div className="hidden sm:flex absolute -bottom-5 -right-3 bg-[#11141C] border border-zinc-800 rounded-xl px-4 py-2.5 shadow-xl items-center gap-2">
+              <MapPin className="w-4 h-4 text-[#08C9E8]" />
               <span className="text-xs font-semibold text-zinc-200">Green Avenue, Canal Rd</span>
             </div>
           </motion.div>
 
-          {/* Right Side: Copywriting & Content */}
+          {/* Right Side: Copywriting */}
           <motion.div
             initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: MOTION_TOKENS.distance.md }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -117,36 +106,26 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenJoin }) => {
             transition={{ duration: MOTION_TOKENS.duration.ui, ease: MOTION_TOKENS.ease.entrance }}
             className="lg:col-span-6 flex flex-col items-start"
           >
-            {/* Small Label */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/50 border border-cyan-500/30 text-cyan-300 text-xs font-bold tracking-widest uppercase mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
-              ABOUT FIT BASE
-            </div>
+            <div className="section-kicker mb-4">About Fit Base</div>
 
-            {/* Heading */}
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading text-white tracking-tight leading-tight uppercase">
-              A BETTER PLACE <br />
-              <span className="bg-gradient-to-r from-white via-zinc-100 to-cyan-400 bg-clip-text text-transparent">
-                TO TRAIN.
-              </span>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading text-white tracking-tight leading-[1.08] uppercase">
+              A better place <span className="text-[#08C9E8]">to train.</span>
             </h2>
 
-            {/* Main Content Paragraph */}
             <p className="mt-5 text-base sm:text-lg text-zinc-300 leading-relaxed">
               Fit Base Fitness Center is built for people who take their fitness seriously. From beginners taking their first step into fitness to experienced athletes pushing their limits, our environment is designed to keep you motivated, comfortable and focused.
             </p>
 
-            {/* Key Value Checklist */}
-            <div className="mt-8 space-y-4 w-full">
+            <div className="mt-8 space-y-3 w-full">
               {highlights.map((item, idx) => {
                 const IconComponent = item.icon;
                 return (
                   <div
                     key={idx}
-                    className="flex items-start gap-3.5 p-3 rounded-xl hover:bg-zinc-900/60 border border-transparent hover:border-zinc-800 transition-all"
+                    className="flex items-start gap-3.5 p-3 rounded-xl hover:bg-[#11141C] border border-transparent hover:border-zinc-800/90 transition-colors"
                   >
-                    <div className="w-9 h-9 rounded-lg bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center shrink-0 mt-0.5">
-                      <IconComponent className="w-4 h-4 text-cyan-400" />
+                    <div className="w-9 h-9 rounded-lg bg-[#11141C] border border-[#08C9E8]/35 flex items-center justify-center shrink-0 mt-0.5">
+                      <IconComponent className="w-4 h-4 text-[#08C9E8]" />
                     </div>
                     <div>
                       <h3 className="text-sm sm:text-base font-bold text-white font-heading">
@@ -161,29 +140,26 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenJoin }) => {
               })}
             </div>
 
-            {/* CTA Buttons: Primary (Join Now) & Secondary (Call Now) */}
-            <div className="mt-10 flex flex-wrap items-center gap-4 w-full sm:w-auto">
+            <div className="mt-9 flex flex-wrap items-center gap-3.5 w-full sm:w-auto">
               <button
                 onClick={onOpenJoin}
-                className="w-full sm:w-auto px-7 py-3.5 rounded-xl text-sm font-bold text-black bg-cyan-400 hover:bg-cyan-300 shadow-lg shadow-cyan-500/25 hover:shadow-cyan-400/40 transition-all flex items-center justify-center gap-2 group cursor-pointer"
+                className="btn-primary-athletic w-full sm:w-auto min-h-[48px] px-7 py-3.5 rounded-xl text-sm font-extrabold shadow-lg shadow-[#08C9E8]/20 flex items-center justify-center gap-2 group cursor-pointer"
                 id="about-join-btn"
               >
-                <span>JOIN NOW</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                <span className="relative z-10">JOIN NOW</span>
+                <ArrowRight className="w-4 h-4 relative z-10 group-hover:translate-x-1 transition-transform" />
               </button>
 
               <a
                 href={`tel:${GYM_INFO.phoneRaw}`}
-                className="w-full sm:w-auto px-6 py-3.5 rounded-xl text-sm font-semibold text-zinc-200 hover:text-white bg-zinc-900 border border-zinc-800 hover:border-zinc-700 transition-all flex items-center justify-center gap-2 text-center"
+                className="w-full sm:w-auto min-h-[48px] px-6 py-3.5 rounded-xl text-sm font-semibold text-zinc-100 hover:text-white bg-[#11141C] border border-zinc-800 hover:border-[#08C9E8]/55 transition-colors flex items-center justify-center gap-2"
                 id="about-call-btn"
               >
-                <Phone className="w-4 h-4 text-cyan-400" />
+                <Phone className="w-4 h-4 text-[#08C9E8]" />
                 <span>Call Now</span>
               </a>
             </div>
-
           </motion.div>
-
         </div>
       </div>
     </section>

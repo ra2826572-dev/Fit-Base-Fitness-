@@ -1,22 +1,19 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { NavLink, Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { 
-  Phone, 
-  Menu, 
-  X, 
-  Dumbbell, 
-  MapPin, 
-  ChevronRight, 
-  Clock, 
+import { motion, AnimatePresence, useReducedMotion, useScroll, useSpring } from 'motion/react';
+import {
+  Phone,
+  Menu,
+  X,
+  Dumbbell,
+  MapPin,
+  ChevronRight,
+  Clock,
   Flame,
-  Layers,
   Users,
-  Calculator,
   Star,
-  Info,
   Mail,
-  CreditCard
+  CreditCard,
 } from 'lucide-react';
 import { GYM_INFO } from '../data/gymData';
 import { MOTION_TOKENS } from '../utils/motionTokens';
@@ -27,14 +24,20 @@ interface NavbarProps {
   onOpenDirections: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({
-  onOpenJoin,
-}) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenJoin }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const shouldReduceMotion = useReducedMotion();
   const drawerRef = useRef<HTMLDivElement>(null);
+
+  // Compositor-only scroll progress indicator
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, {
+    stiffness: 260,
+    damping: 32,
+    restDelta: 0.001,
+  });
 
   // Throttled scroll listener using requestAnimationFrame
   useEffect(() => {
@@ -59,9 +62,12 @@ export const Navbar: React.FC<NavbarProps> = ({
     setMobileMenuOpen(false);
   }, [location.pathname]);
 
-  // Escape key closes mobile menu & focus trap
+  // Escape key closes mobile menu & lock body scroll when open
   useEffect(() => {
     if (!mobileMenuOpen) return;
+
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -70,7 +76,10 @@ export const Navbar: React.FC<NavbarProps> = ({
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [mobileMenuOpen]);
 
   const navLinks = [
@@ -85,85 +94,81 @@ export const Navbar: React.FC<NavbarProps> = ({
   return (
     <>
       {/* Top micro-bar for quick hours & location info */}
-      <div className="bg-[#050608] border-b border-zinc-800/60 text-zinc-400 text-xs hidden md:block">
+      <div className="bg-[#050608] border-b border-zinc-800/70 text-zinc-400 text-xs hidden md:block">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex justify-between items-center">
           <div className="flex items-center gap-6">
-            <Link 
-              to="/location" 
-              className="flex items-center gap-1.5 text-zinc-300 hover:text-cyan-400 transition-colors"
+            <Link
+              to="/location"
+              className="flex items-center gap-1.5 text-zinc-300 hover:text-[#08C9E8] transition-colors whitespace-nowrap"
             >
-              <MapPin className="w-3.5 h-3.5 text-cyan-400" />
+              <MapPin className="w-3.5 h-3.5 text-[#08C9E8]" />
               <span>Canal Rd, Green Avenue, Faisalabad</span>
             </Link>
-            <span className="flex items-center gap-1.5 text-zinc-300">
-              <Clock className="w-3.5 h-3.5 text-cyan-400" />
+            <span className="flex items-center gap-1.5 text-zinc-300 whitespace-nowrap num-tabular">
+              <Clock className="w-3.5 h-3.5 text-[#08C9E8]" />
               <span>Daily: 6:00 AM – 12:00 AM</span>
             </span>
           </div>
 
-          <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1 text-emerald-400 bg-emerald-950/40 border border-emerald-800/40 px-2 py-0.5 rounded-full text-[11px] font-medium">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <div className="flex items-center gap-5">
+            <span className="inline-flex items-center gap-1.5 text-emerald-400 text-xs font-semibold whitespace-nowrap">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" aria-hidden="true" />
               Open Today
             </span>
             <a
               href={`tel:${GYM_INFO.phoneRaw}`}
-              className="text-zinc-200 hover:text-cyan-400 transition-colors flex items-center gap-1.5 font-medium"
+              className="text-zinc-200 hover:text-[#08C9E8] transition-colors flex items-center gap-1.5 font-medium whitespace-nowrap num-tabular"
             >
-              <Phone className="w-3.5 h-3.5 text-cyan-400" />
+              <Phone className="w-3.5 h-3.5 text-[#08C9E8]" />
               <span>{GYM_INFO.phoneDisplay}</span>
             </a>
           </div>
         </div>
       </div>
 
-      {/* Main Sticky Navbar: 
-          Transparent at top. After 24px scroll: background rgba(9,10,15,0.85), backdrop-filter blur(12px), height 80px -> 64px over 300ms */}
+      {/* Main Sticky Navbar */}
       <header
         className={`sticky top-0 z-40 w-full transition-all duration-300 ${
           isScrolled
-            ? 'bg-[#090a0f]/90 backdrop-blur-md border-b border-zinc-800/80 shadow-2xl'
-            : 'bg-[#090a0f]/85 md:bg-transparent border-b border-zinc-800/40 backdrop-blur-md md:backdrop-blur-none'
+            ? 'bg-[#080A10]/92 backdrop-blur-md border-b border-zinc-800/80 shadow-2xl'
+            : 'bg-[#080A10]/88 md:bg-[#080A10]/70 border-b border-zinc-800/50 backdrop-blur-md'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div
-            className={`flex items-center justify-between gap-2 lg:gap-3 transition-all duration-300 ${
+            className={`flex items-center justify-between gap-3 lg:gap-6 transition-all duration-300 ${
               isScrolled ? 'h-16' : 'h-16 lg:h-20'
             }`}
           >
-            {/* Logo */}
+            {/* Brand Logo */}
             <Link
               to="/"
-              className="flex items-center gap-2 sm:gap-2.5 group shrink-0"
+              className="flex items-center gap-2.5 group shrink-0"
               id="navbar-logo"
             >
-              <div className="w-9 h-9 sm:w-9 sm:h-9 xl:w-10 xl:h-10 rounded-xl bg-gradient-to-br from-cyan-400 to-blue-600 p-0.5 flex items-center justify-center shadow-lg shadow-cyan-500/20 group-hover:shadow-cyan-500/40 transition-all shrink-0">
-                <div className="w-full h-full bg-[#08090d] rounded-[10px] flex items-center justify-center">
-                  <Dumbbell className="w-4 h-4 sm:w-4.5 sm:h-4.5 xl:w-5 xl:h-5 text-cyan-400 group-hover:rotate-12 transition-transform duration-300" />
-                </div>
+              <div className="w-9 h-9 xl:w-10 xl:h-10 rounded-xl bg-[#11141C] border border-[#08C9E8]/50 flex items-center justify-center shadow-lg shadow-[#08C9E8]/15 group-hover:border-[#08C9E8] transition-colors shrink-0">
+                <Dumbbell className="w-4 h-4 xl:w-5 xl:h-5 text-[#08C9E8] group-hover:rotate-12 transition-transform duration-300" />
               </div>
-              <div className="flex flex-col">
-                <span className="font-extrabold tracking-wider text-sm sm:text-base lg:text-base xl:text-lg text-white font-heading leading-tight flex items-center gap-1">
+              <div className="flex flex-col leading-none">
+                <span className="font-black tracking-[0.06em] text-base xl:text-lg text-white font-heading whitespace-nowrap">
                   FIT BASE
-                  <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 inline-block"></span>
                 </span>
-                <span className="text-[7.5px] sm:text-[8px] xl:text-[9px] tracking-[0.2em] text-zinc-400 font-semibold uppercase">
+                <span className="text-[8.5px] xl:text-[9px] tracking-[0.22em] text-zinc-400 font-semibold uppercase mt-0.5 whitespace-nowrap">
                   FITNESS CENTER
                 </span>
               </div>
             </Link>
 
-            {/* Desktop Navigation Links with scaleX underline hover animation */}
-            <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 shrink-0" aria-label="Main page navigation">
+            {/* Desktop Navigation Links */}
+            <nav className="hidden lg:flex items-center gap-1 xl:gap-2 shrink-0" aria-label="Main page navigation">
               {navLinks.map((link) => (
                 <NavLink
                   key={link.name}
                   to={link.to}
                   end={link.to === '/'}
                   className={({ isActive }) =>
-                    `relative px-1.5 xl:px-2.5 py-1.5 text-[11px] xl:text-xs font-bold uppercase tracking-wide xl:tracking-wider transition-colors shrink-0 group/nav ${
-                      isActive ? 'text-cyan-400' : 'text-zinc-300 hover:text-white'
+                    `relative px-2.5 xl:px-3 py-2 text-xs font-bold uppercase tracking-wider transition-colors shrink-0 whitespace-nowrap group/nav ${
+                      isActive ? 'text-[#08C9E8]' : 'text-zinc-300 hover:text-white'
                     }`
                   }
                   id={`nav-link-${link.name.toLowerCase()}`}
@@ -171,9 +176,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                   {({ isActive }) => (
                     <>
                       <span>{link.name}</span>
-                      {/* Nav link underline: scaleX(0) to scaleX(1) from left on hover, origin left, 250ms */}
                       <span
-                        className={`absolute bottom-0 left-1.5 xl:left-2.5 right-1.5 xl:right-2.5 h-[2px] bg-cyan-400 transition-transform duration-250 origin-left ${
+                        className={`absolute bottom-0.5 left-2.5 xl:left-3 right-2.5 xl:right-3 h-[2px] rounded-full bg-[#08C9E8] transition-transform duration-200 origin-left ${
                           isActive
                             ? 'scale-x-100'
                             : 'scale-x-0 group-hover/nav:scale-x-100'
@@ -185,12 +189,13 @@ export const Navbar: React.FC<NavbarProps> = ({
               ))}
             </nav>
 
-            {/* Right Action CTA buttons: Single Call icon & Join Now */}
+            {/* Right Action CTAs */}
             <div className="flex items-center gap-2 sm:gap-2.5 shrink-0">
               <a
                 href={`tel:${GYM_INFO.phoneRaw}`}
-                className="flex items-center justify-center p-2.5 sm:px-3 sm:py-2 text-xs font-semibold text-zinc-200 hover:text-white bg-[#11141C] border border-zinc-800 hover:border-[#08C9E8]/50 rounded-xl transition-all shrink-0"
+                className="flex items-center justify-center min-w-[40px] min-h-[40px] px-2.5 sm:px-3 text-xs font-semibold text-zinc-200 hover:text-white bg-[#11141C] border border-zinc-800 hover:border-[#08C9E8]/50 rounded-xl transition-colors shrink-0 whitespace-nowrap"
                 title={`Call Fit Base: ${GYM_INFO.phoneDisplay}`}
+                aria-label={`Call Fit Base at ${GYM_INFO.phoneDisplay}`}
                 id="navbar-call-btn"
               >
                 <Phone className="w-4 h-4 text-[#08C9E8] shrink-0" />
@@ -199,19 +204,17 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               <button
                 onClick={() => onOpenJoin()}
-                className="relative group overflow-hidden px-3.5 sm:px-4 py-2.5 rounded-xl text-xs font-extrabold text-[#080A10] bg-[#08C9E8] hover:bg-[#29d6f2] shadow-md shadow-[#08C9E8]/20 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap cursor-pointer shrink-0"
+                className="btn-primary-athletic px-4 sm:px-5 py-2.5 min-h-[40px] rounded-xl text-xs font-extrabold whitespace-nowrap cursor-pointer shrink-0 flex items-center gap-1 tracking-wide"
                 id="navbar-join-btn"
               >
-                <span className="relative z-10 flex items-center gap-1 tracking-wide">
-                  JOIN NOW
-                  <ChevronRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform shrink-0" />
-                </span>
+                <span className="relative z-10">JOIN NOW</span>
+                <ChevronRight className="w-3.5 h-3.5 relative z-10 shrink-0" />
               </button>
 
               {/* Hamburger drawer trigger for mobile / tablet */}
               <button
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="p-2.5 rounded-xl text-zinc-200 hover:text-white bg-[#11141C] border border-zinc-800 focus:outline-none lg:hidden cursor-pointer shrink-0"
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl text-zinc-200 hover:text-white bg-[#11141C] border border-zinc-800 hover:border-[#08C9E8]/50 lg:hidden cursor-pointer shrink-0 transition-colors"
                 aria-label="Toggle navigation menu"
                 aria-expanded={mobileMenuOpen}
                 id="mobile-menu-toggle-btn"
@@ -222,7 +225,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
 
-        {/* Mobile & Tablet Page Options Bar */}
+        {/* Mobile & Tablet Quick Navigation Strip */}
         <nav
           className="lg:hidden border-t border-zinc-800/80 bg-[#080A10]/95 px-3 py-2 flex items-center gap-2 overflow-x-auto no-scrollbar scroll-smooth"
           aria-label="Mobile pages navigation"
@@ -235,10 +238,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                 to={link.to}
                 end={link.to === '/'}
                 className={({ isActive }) =>
-                  `shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-all whitespace-nowrap ${
+                  `shrink-0 min-h-[38px] px-3.5 py-2 rounded-lg text-xs font-bold flex items-center gap-1.5 transition-colors whitespace-nowrap ${
                     isActive
                       ? 'text-[#080A10] bg-[#08C9E8]'
-                      : 'text-zinc-300 hover:text-white bg-[#11141C] border border-zinc-800/80'
+                      : 'text-zinc-300 hover:text-white bg-[#11141C] border border-zinc-800/90'
                   }`
                 }
                 id={`mobile-tab-${link.name.toLowerCase()}`}
@@ -254,41 +257,50 @@ export const Navbar: React.FC<NavbarProps> = ({
           })}
         </nav>
 
-        {/* Mobile Menu: slide down with opacity 300ms, items stagger 40ms, focus trap & Escape */}
+        {/* Scroll Progress Indicator (compositor-only scaleX) */}
+        {!shouldReduceMotion && (
+          <motion.div
+            style={{ scaleX }}
+            className="h-[2px] w-full bg-gradient-to-r from-[#08C9E8]/50 via-[#08C9E8] to-[#08C9E8] origin-left pointer-events-none"
+            aria-hidden="true"
+          />
+        )}
+
+        {/* Mobile Menu Drawer */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
               ref={drawerRef}
-              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -12 }}
+              initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -12 }}
-              transition={{ duration: 0.3, ease: MOTION_TOKENS.ease.entrance }}
-              className="lg:hidden fixed inset-x-0 top-full bg-[#08090d]/98 border-b border-zinc-800 shadow-2xl backdrop-blur-2xl max-h-[calc(100vh-80px)] overflow-y-auto"
+              exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -10 }}
+              transition={{ duration: 0.24, ease: MOTION_TOKENS.ease.entrance }}
+              className="lg:hidden fixed inset-x-0 top-full bg-[#080A10]/98 border-b border-zinc-800 shadow-2xl backdrop-blur-2xl max-h-[calc(100dvh-110px)] overflow-y-auto"
               role="dialog"
               aria-modal="true"
               aria-label="Site navigation"
             >
               <div className="max-w-7xl mx-auto px-4 py-5 space-y-4">
-                <div className="grid grid-cols-2 gap-2 pb-3 border-b border-zinc-800/80">
+                <div className="grid grid-cols-2 gap-2.5 pb-4 border-b border-zinc-800/80">
                   <a
                     href={`tel:${GYM_INFO.phoneRaw}`}
-                    className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-200"
+                    className="flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-3 rounded-xl bg-[#11141C] border border-zinc-800 text-xs font-semibold text-zinc-200 hover:border-[#08C9E8]/50 transition-colors"
                   >
-                    <Phone className="w-4 h-4 text-cyan-400" />
-                    Call Gym
+                    <Phone className="w-4 h-4 text-[#08C9E8]" />
+                    <span>Call Gym</span>
                   </a>
                   <Link
                     to="/location"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-semibold text-zinc-200"
+                    className="flex items-center justify-center gap-2 min-h-[44px] py-2.5 px-3 rounded-xl bg-[#11141C] border border-zinc-800 text-xs font-semibold text-zinc-200 hover:border-[#08C9E8]/50 transition-colors"
                   >
-                    <MapPin className="w-4 h-4 text-cyan-400" />
-                    Directions
+                    <MapPin className="w-4 h-4 text-[#08C9E8]" />
+                    <span>Directions</span>
                   </Link>
                 </div>
 
-                {/* Staggered Navigation links grid/list (40ms stagger) */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                {/* Staggered Navigation links */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {navLinks.map((link, idx) => {
                     const Icon = link.icon;
                     return (
@@ -306,47 +318,72 @@ export const Navbar: React.FC<NavbarProps> = ({
                           end={link.to === '/'}
                           onClick={() => setMobileMenuOpen(false)}
                           className={({ isActive }) =>
-                            `flex items-center justify-between py-2.5 px-3.5 rounded-xl text-sm font-medium transition-all ${
+                            `flex items-center justify-between min-h-[46px] py-2.5 px-4 rounded-xl text-sm font-medium transition-colors ${
                               isActive
-                                ? 'text-cyan-400 bg-cyan-950/80 border border-cyan-500/40 font-bold'
-                                : 'text-zinc-300 hover:text-white hover:bg-zinc-900'
+                                ? 'text-[#08C9E8] bg-[#11141C] border border-[#08C9E8]/45 font-bold'
+                                : 'text-zinc-200 hover:text-white hover:bg-[#11141C] border border-transparent'
                             }`
                           }
                         >
-                          <div className="flex items-center gap-2.5">
-                            <Icon className="w-4 h-4 text-cyan-400" />
+                          <div className="flex items-center gap-3">
+                            <Icon className="w-4 h-4 text-[#08C9E8]" />
                             <span>{link.name}</span>
                           </div>
-                          <ChevronRight className="w-4 h-4 text-zinc-600" />
+                          <ChevronRight className="w-4 h-4 text-zinc-500" />
                         </NavLink>
                       </motion.div>
                     );
                   })}
                 </div>
 
+                {/* Quick extra page links in mobile drawer */}
+                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-zinc-800/80 text-center">
+                  <Link
+                    to="/facilities"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="min-h-[40px] flex items-center justify-center rounded-lg bg-[#11141C] text-xs font-semibold text-zinc-300 hover:text-[#08C9E8] transition-colors"
+                  >
+                    Facilities
+                  </Link>
+                  <Link
+                    to="/calculator"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="min-h-[40px] flex items-center justify-center rounded-lg bg-[#11141C] text-xs font-semibold text-zinc-300 hover:text-[#08C9E8] transition-colors"
+                  >
+                    Calculator
+                  </Link>
+                  <Link
+                    to="/about"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="min-h-[40px] flex items-center justify-center rounded-lg bg-[#11141C] text-xs font-semibold text-zinc-300 hover:text-[#08C9E8] transition-colors"
+                  >
+                    About Us
+                  </Link>
+                </div>
+
                 <div className="pt-2">
                   <button
                     onClick={() => {
-                    setMobileMenuOpen(false);
-                    onOpenJoin();
-                  }}
-                  className="w-full py-3.5 rounded-xl font-bold text-center text-sm text-black bg-gradient-to-r from-cyan-400 to-sky-400 shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2 cursor-pointer"
-                  id="mobile-drawer-join-btn"
-                >
-                  <Dumbbell className="w-4 h-4 text-black" />
-                  JOIN FIT BASE TODAY
-                </button>
-              </div>
+                      setMobileMenuOpen(false);
+                      onOpenJoin();
+                    }}
+                    className="btn-primary-athletic w-full min-h-[48px] py-3.5 rounded-xl font-extrabold text-sm flex items-center justify-center gap-2 cursor-pointer"
+                    id="mobile-drawer-join-btn"
+                  >
+                    <Dumbbell className="w-4 h-4 relative z-10" />
+                    <span className="relative z-10">JOIN FIT BASE TODAY</span>
+                  </button>
+                </div>
 
-              <div className="text-center pt-2 text-xs text-zinc-400">
-                <p>204 Chak, W Canal Rd, Green Avenue, Faisalabad</p>
-                <p className="mt-0.5 text-cyan-400 font-medium">Daily: 6:00 AM – 12:00 AM</p>
+                <div className="text-center pt-1 text-xs text-zinc-400">
+                  <p>204 Chak, W Canal Rd, Green Avenue, Faisalabad</p>
+                  <p className="mt-0.5 text-[#08C9E8] font-medium num-tabular">Daily: 6:00 AM – 12:00 AM</p>
+                </div>
               </div>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </header>
-  </>
-);
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
+    </>
+  );
 };

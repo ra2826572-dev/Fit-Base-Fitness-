@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Calculator, Flame, Target, Dumbbell, ArrowRight, Sparkles, RefreshCw } from 'lucide-react';
+import { Calculator, Target, ArrowRight } from 'lucide-react';
 
 interface FitnessCalculatorProps {
   onSelectGoal: (goal: string) => void;
@@ -8,17 +8,14 @@ interface FitnessCalculatorProps {
 export const FitnessCalculator: React.FC<FitnessCalculatorProps> = ({ onSelectGoal }) => {
   const [heightCm, setHeightCm] = useState<number>(175);
   const [weightKg, setWeightKg] = useState<number>(75);
-  const [activityLevel, setActivityLevel] = useState<string>('moderate');
-  const [gender, setGender] = useState<'male' | 'female'>('male');
 
-  // Calculate BMI
   const heightM = heightCm / 100;
   const bmi = weightKg / (heightM * heightM);
   const roundedBmi = parseFloat(bmi.toFixed(1));
 
-  let bmiCategory = 'Healthy Weight';
+  let bmiCategory = 'Optimal Fitness Baseline';
   let categoryColor = 'text-emerald-400';
-  let recommendedProgram = 'Strength Training';
+  let recommendedProgram = 'Strength & Functional Fitness';
 
   if (roundedBmi < 18.5) {
     bmiCategory = 'Underweight (Mass Building Focus)';
@@ -30,7 +27,7 @@ export const FitnessCalculator: React.FC<FitnessCalculatorProps> = ({ onSelectGo
     recommendedProgram = 'Strength & Functional Fitness';
   } else if (roundedBmi >= 25 && roundedBmi <= 29.9) {
     bmiCategory = 'Moderate Conditioning Target';
-    categoryColor = 'text-cyan-400';
+    categoryColor = 'text-[#08C9E8]';
     recommendedProgram = 'Weight Loss & Toning';
   } else {
     bmiCategory = 'Active Fat Loss & Endurance';
@@ -39,44 +36,46 @@ export const FitnessCalculator: React.FC<FitnessCalculatorProps> = ({ onSelectGo
   }
 
   return (
-    <section className="py-20 bg-[#08090d] relative overflow-hidden border-t border-zinc-850">
+    <section className="py-16 sm:py-20 bg-[#080A10] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        <div className="bg-gradient-to-br from-[#0e1017] via-zinc-900/90 to-[#0e1017] border border-zinc-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            
+        <div className="bg-[#11141C] border border-zinc-800/90 rounded-3xl p-6 sm:p-10 shadow-2xl">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
             {/* Left: Interactive Sliders */}
-            <div className="lg:col-span-7 space-y-6">
+            <div className="lg:col-span-7 flex flex-col justify-between space-y-6">
               <div>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 text-xs font-bold tracking-widest uppercase mb-3">
-                  <Calculator className="w-3.5 h-3.5 text-cyan-400" />
-                  INTERACTIVE GOAL ESTIMATOR
+                <div className="section-kicker mb-3">
+                  <Calculator className="w-3.5 h-3.5" />
+                  <span>Interactive Goal Estimator</span>
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-black font-heading text-white uppercase">
-                  CALCULATE YOUR <span className="text-cyan-400">FITNESS BASELINE</span>
-                </h3>
-                <p className="text-xs sm:text-sm text-zinc-400 mt-1">
+                <h2 className="text-2xl sm:text-4xl font-black font-heading text-white uppercase tracking-tight">
+                  Calculate Your <span className="text-[#08C9E8]">Fitness Baseline</span>
+                </h2>
+                <p className="text-sm sm:text-base text-zinc-300 mt-2 max-w-xl">
                   Adjust your stats below to find your starting benchmark and tailored program recommendation at Fit Base.
                 </p>
               </div>
 
-              {/* Sliders */}
               <div className="space-y-5">
                 {/* Height */}
-                <div className="bg-zinc-900/80 border border-zinc-800 p-4 rounded-2xl">
-                  <div className="flex justify-between items-center mb-2">
-                    <span className="text-xs font-bold text-zinc-300 uppercase">Height</span>
-                    <span className="text-sm font-black font-heading text-cyan-400">{heightCm} cm</span>
+                <div className="bg-[#080A10] border border-zinc-800 p-5 rounded-2xl">
+                  <div className="flex justify-between items-center mb-3">
+                    <label htmlFor="calc-height" className="text-xs font-bold text-zinc-300 uppercase tracking-wider">
+                      Height
+                    </label>
+                    <span className="text-base font-black font-heading text-[#08C9E8] num-tabular">
+                      {heightCm} cm
+                    </span>
                   </div>
                   <input
+                    id="calc-height"
                     type="range"
                     min="130"
                     max="210"
                     value={heightCm}
                     onChange={(e) => setHeightCm(Number(e.target.value))}
-                    className="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+                    className="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#08C9E8]"
                   />
-                  <div className="flex justify-between text-[10px] text-zinc-400 mt-1">
+                  <div className="flex justify-between text-xs text-zinc-400 mt-2 num-tabular">
                     <span>130 cm</span>
                     <span>170 cm</span>
                     <span>210 cm</span>
@@ -84,20 +83,25 @@ export const FitnessCalculator: React.FC<FitnessCalculatorProps> = ({ onSelectGo
                 </div>
 
                 {/* Weight */}
-                <div className="bg-zinc-900/80 border border-zinc-800 p-4 rounded-2xl">
-                  <div className="flex justify-between items-center mb-2">
-                    <span className="text-xs font-bold text-zinc-300 uppercase">Weight</span>
-                    <span className="text-sm font-black font-heading text-cyan-400">{weightKg} kg</span>
+                <div className="bg-[#080A10] border border-zinc-800 p-5 rounded-2xl">
+                  <div className="flex justify-between items-center mb-3">
+                    <label htmlFor="calc-weight" className="text-xs font-bold text-zinc-300 uppercase tracking-wider">
+                      Weight
+                    </label>
+                    <span className="text-base font-black font-heading text-[#08C9E8] num-tabular">
+                      {weightKg} kg
+                    </span>
                   </div>
                   <input
+                    id="calc-weight"
                     type="range"
                     min="40"
                     max="150"
                     value={weightKg}
                     onChange={(e) => setWeightKg(Number(e.target.value))}
-                    className="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-cyan-400"
+                    className="w-full h-2 bg-zinc-800 rounded-lg appearance-none cursor-pointer accent-[#08C9E8]"
                   />
-                  <div className="flex justify-between text-[10px] text-zinc-400 mt-1">
+                  <div className="flex justify-between text-xs text-zinc-400 mt-2 num-tabular">
                     <span>40 kg</span>
                     <span>95 kg</span>
                     <span>150 kg</span>
@@ -107,50 +111,48 @@ export const FitnessCalculator: React.FC<FitnessCalculatorProps> = ({ onSelectGo
             </div>
 
             {/* Right: Recommendation Card */}
-            <div className="lg:col-span-5 bg-zinc-900/90 border border-cyan-500/30 rounded-2xl p-6 sm:p-7 flex flex-col justify-between shadow-xl">
+            <div className="lg:col-span-5 bg-[#080A10] border border-[#08C9E8]/35 rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-xl">
               <div>
                 <span className="text-xs font-bold text-zinc-400 uppercase tracking-wider">
-                  Calculated Metric
+                  Calculated BMI Metric
                 </span>
-                
-                <div className="mt-3 flex items-baseline gap-3">
-                  <div className="text-4xl sm:text-5xl font-black font-heading text-white">
-                    {roundedBmi}
+
+                <div className="mt-3 flex flex-wrap items-baseline gap-3">
+                  <div className="text-5xl font-black font-heading text-white num-tabular">
+                    {roundedBmi.toFixed(1)}
                   </div>
                   <div className={`text-xs font-bold ${categoryColor} uppercase tracking-wider`}>
                     {bmiCategory}
                   </div>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-zinc-800 space-y-3">
+                <div className="mt-6 pt-5 border-t border-zinc-800 space-y-2.5">
                   <span className="text-xs text-zinc-400 uppercase font-semibold block">
-                    Recommended Fit Base Track:
+                    Recommended Fit Base Track
                   </span>
-                  <div className="text-lg font-bold text-cyan-300 font-heading flex items-center gap-2">
-                    <Target className="w-5 h-5 text-cyan-400" />
-                    {recommendedProgram}
+                  <div className="text-xl font-bold text-[#08C9E8] font-heading flex items-center gap-2">
+                    <Target className="w-5 h-5 shrink-0" />
+                    <span>{recommendedProgram}</span>
                   </div>
-                  <p className="text-xs text-zinc-400 leading-relaxed">
+                  <p className="text-sm text-zinc-300 leading-relaxed">
                     Designed to help build muscular definition, optimize conditioning, and train sustainably with professional guidance.
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 pt-4 border-t border-zinc-800">
+              <div className="mt-7 pt-5 border-t border-zinc-800">
                 <button
                   onClick={() => onSelectGoal(recommendedProgram)}
-                  className="w-full py-3.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-black font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/20 transition-all"
+                  className="btn-primary-athletic w-full min-h-[48px] py-3.5 rounded-xl font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-[#08C9E8]/20 cursor-pointer"
                   id="calc-inquire-recommended-btn"
                 >
-                  <span>INQUIRE FOR {recommendedProgram.toUpperCase()}</span>
-                  <ArrowRight className="w-4 h-4" />
+                  <span className="relative z-10">INQUIRE FOR {recommendedProgram.toUpperCase()}</span>
+                  <ArrowRight className="w-4 h-4 relative z-10" />
                 </button>
               </div>
             </div>
-
           </div>
         </div>
-
       </div>
     </section>
   );

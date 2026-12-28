@@ -1,5 +1,5 @@
 import React from 'react';
-import { Instagram, Facebook, Heart, MessageCircle, ExternalLink, Sparkles } from 'lucide-react';
+import { Instagram, Facebook, Heart, MessageCircle, ExternalLink } from 'lucide-react';
 import { GYM_INFO } from '../data/gymData';
 
 export const SocialSection: React.FC = () => {
@@ -7,7 +7,7 @@ export const SocialSection: React.FC = () => {
     {
       img: GYM_INFO.images.hero,
       tag: '#FitBaseFaisalabad',
-      caption: 'Late night training energy on Canal Road. Doors open till midnight! ⚡',
+      caption: 'Late night training energy on Canal Road. Doors open till midnight!',
       likes: '142',
       comments: '18',
     },
@@ -35,19 +35,15 @@ export const SocialSection: React.FC = () => {
   ];
 
   return (
-    <section className="py-24 bg-[#0b0d13] relative border-t border-zinc-850">
+    <section className="py-16 sm:py-24 bg-[#080A10] relative border-t border-zinc-800/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 text-xs font-bold tracking-widest uppercase mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-            STAY CONNECTED
-          </div>
+          <div className="section-kicker mb-3">Stay Connected</div>
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-black font-heading text-white tracking-tight uppercase">
-            FOLLOW THE <span className="text-cyan-400">FIT BASE</span> JOURNEY
+            Follow The <span className="text-[#08C9E8]">Fit Base</span> Journey
           </h2>
-          <p className="mt-3 text-zinc-400 text-sm sm:text-base max-w-xl mx-auto">
+          <p className="mt-3 text-zinc-300 text-sm sm:text-base max-w-xl mx-auto">
             Stay connected with Fit Base Fitness Center for workouts, fitness motivation, gym updates and more.
           </p>
 
@@ -57,63 +53,64 @@ export const SocialSection: React.FC = () => {
               href={GYM_INFO.social.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 via-rose-500 to-amber-500 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg hover:opacity-95 transition-opacity"
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#11141C] border border-zinc-800 hover:border-[#08C9E8]/60 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition-colors"
               id="social-btn-instagram"
             >
-              <Instagram className="w-4 h-4" />
-              <span>INSTAGRAM: Fit Base Fitness Center</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+              <Instagram className="w-4 h-4 text-[#08C9E8]" />
+              <span>Instagram · @fitbasefitnesscenter</span>
+              <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
             </a>
 
             <a
               href={GYM_INFO.social.facebook.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-xl bg-blue-600 text-white font-bold text-xs sm:text-sm flex items-center gap-2 shadow-lg hover:bg-blue-500 transition-colors"
+              className="min-h-[44px] px-5 py-2.5 rounded-xl bg-[#11141C] border border-zinc-800 hover:border-[#08C9E8]/60 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition-colors"
               id="social-btn-facebook"
             >
-              <Facebook className="w-4 h-4" />
-              <span>FACEBOOK: Fit Base Fitness Center Faisalabad</span>
-              <ExternalLink className="w-3.5 h-3.5" />
+              <Facebook className="w-4 h-4 text-[#08C9E8]" />
+              <span>Facebook · Fit Base Faisalabad</span>
+              <ExternalLink className="w-3.5 h-3.5 text-zinc-400" />
             </a>
           </div>
         </div>
 
         {/* Photo Feed Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {feedImages.map((post, idx) => (
             <div
               key={idx}
-              className="group relative rounded-2xl overflow-hidden bg-zinc-900 border border-zinc-800 shadow-xl h-64 sm:h-72"
+              className="group relative rounded-2xl overflow-hidden bg-[#11141C] border border-zinc-800 hover:border-[#08C9E8]/45 transition-colors shadow-xl aspect-[4/5]"
             >
               <img
                 src={post.img}
                 alt={post.caption}
-                className="w-full h-full object-cover object-center group-hover:scale-110 transition-transform duration-500 brightness-90"
+                loading="lazy"
+                decoding="async"
+                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 brightness-90"
                 referrerPolicy="no-referrer"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#08090d] via-[#08090d]/40 to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080A10] via-[#080A10]/35 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
 
-              {/* Hover & Overlay details */}
-              <div className="absolute inset-0 p-4 sm:p-5 flex flex-col justify-between">
+              <div className="absolute inset-0 p-5 flex flex-col justify-between">
                 <div className="flex justify-between items-start">
-                  <span className="text-[11px] font-bold text-cyan-300 bg-black/60 px-2 py-0.5 rounded backdrop-blur-sm">
+                  <span className="text-xs font-bold text-[#08C9E8]">
                     {post.tag}
                   </span>
-                  <Instagram className="w-4 h-4 text-white/80" />
+                  <Instagram className="w-4 h-4 text-white/85" />
                 </div>
 
                 <div>
-                  <p className="text-xs text-zinc-200 line-clamp-2 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-zinc-100 line-clamp-2 leading-relaxed">
                     {post.caption}
                   </p>
-                  <div className="mt-2.5 pt-2 border-t border-zinc-700/60 flex items-center gap-4 text-[11px] text-zinc-300 font-medium">
+                  <div className="mt-3 pt-2.5 border-t border-white/15 flex items-center gap-4 text-xs text-zinc-300 font-medium num-tabular">
                     <span className="flex items-center gap-1">
-                      <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" />
+                      <Heart className="w-3.5 h-3.5 text-[#08C9E8]" />
                       {post.likes}
                     </span>
                     <span className="flex items-center gap-1">
-                      <MessageCircle className="w-3.5 h-3.5 text-cyan-400" />
+                      <MessageCircle className="w-3.5 h-3.5 text-[#08C9E8]" />
                       {post.comments}
                     </span>
                   </div>
@@ -122,7 +119,6 @@ export const SocialSection: React.FC = () => {
             </div>
           ))}
         </div>
-
       </div>
     </section>
   );

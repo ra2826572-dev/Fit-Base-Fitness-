@@ -19,10 +19,10 @@ export const SectionDivider: React.FC<SectionDividerProps> = ({ className = '' }
       whileInView={{ scaleX: 1, opacity: 1 }}
       viewport={{ once: true, amount: 0.5 }}
       transition={{
-        duration: 0.6,
+        duration: 0.55,
         ease: MOTION_TOKENS.ease.entrance,
       }}
-      className={`w-full h-px bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent origin-center ${className}`}
+      className={`w-full h-px bg-gradient-to-r from-transparent via-[#08C9E8]/35 to-transparent origin-center ${className}`}
     />
   );
 };

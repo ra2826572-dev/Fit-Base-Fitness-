@@ -2,8 +2,8 @@
 
 @layer base {
   :root {
-    --font-heading: 'Outfit', sans-serif;
-    --font-sans: 'Plus Jakarta Sans', sans-serif;
+    --font-heading: 'Outfit', system-ui, -apple-system, sans-serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     --bg-base: #080A10;
     --bg-card: #11141C;
     --accent-cyan: #08C9E8;
@@ -11,48 +11,131 @@
     --text-secondary: #A1A9B8;
   }
 
-  body {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  html {
     background-color: #080A10;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-base);
     color: #F4F6FA;
     overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: 0.005em;
   }
 
   h1, h2, h3, h4, h5, h6, .font-heading {
-    font-family: 'Outfit', sans-serif;
+    font-family: var(--font-heading);
     letter-spacing: -0.02em;
+    text-wrap: balance;
   }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 2px;
+  }
+}
+
+/* Athletic kicker utility: clean unboxed eyebrow with subtle accent bar */
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+}
+
+.section-kicker::before {
+  content: '';
+  display: inline-block;
+  width: 1.5rem;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: var(--accent-cyan);
 }
 
 /* Subtle electric blue ambient glow utilities */
 .glow-electric {
-  box-shadow: 0 0 35px -5px rgba(8, 201, 232, 0.22);
+  box-shadow: 0 0 32px -6px rgba(8, 201, 232, 0.22);
 }
 
 .glow-electric-strong {
-  box-shadow: 0 0 50px -10px rgba(8, 201, 232, 0.35);
+  box-shadow: 0 0 48px -10px rgba(8, 201, 232, 0.34);
 }
 
 .text-electric-glow {
-  text-shadow: 0 0 20px rgba(8, 201, 232, 0.45);
+  text-shadow: 0 0 20px rgba(8, 201, 232, 0.4);
+}
+
+/* Primary CTA sheen hover (compositor-only) */
+.btn-primary-athletic {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--accent-cyan);
+  color: #080A10;
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.18s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary-athletic::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.32) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .btn-primary-athletic:hover {
+    background-color: #29d6f2;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px -6px rgba(8, 201, 232, 0.4);
+  }
+
+  .btn-primary-athletic:hover::after {
+    transform: translateX(100%);
+  }
+}
+
+.btn-primary-athletic:active {
+  transform: translateY(0) scale(0.98);
 }
 
 /* Glassmorphism surfaces */
 .glass-panel {
-  background: rgba(17, 20, 28, 0.8);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(17, 20, 28, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .glass-panel-hover {
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease, background-color 0.24s ease;
 }
 
-.glass-panel-hover:hover {
-  background: rgba(21, 25, 36, 0.94);
-  border-color: rgba(8, 201, 232, 0.35);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .glass-panel-hover:hover {
+    background: rgba(21, 25, 36, 0.94);
+    border-color: rgba(8, 201, 232, 0.38);
+    transform: translateY(-2px);
+  }
+}
+
+/* Tabular numerals helper for prices, timings, ratings */
+.num-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area padding helper for mobile bottom sticky bar */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
 /* Custom modern scrollbar */
@@ -79,3 +162,73 @@
   scrollbar-width: none;
 }
 
+/* Dual-row infinite horizontal marquee for reviews */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 48s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 52s linear infinite;
+  will-change: transform;
+}
+
+.marquee-row:hover .animate-marquee-left,
+.marquee-row:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+.marquee-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+
+/* Reduced motion global safeguard */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none !important;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .marquee-mask {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
